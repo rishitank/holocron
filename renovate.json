@@ -3,18 +3,6 @@
   "extends": ["github>rishitank/.github:node"],
   "packageRules": [
     {
-      "matchUpdateTypes": ["minor", "patch"],
-      "matchPackageNames": [
-        "/^@orama/",
-        "/^@modelcontextprotocol/",
-        "/^fastify/",
-        "/^vitest/",
-        "/^zod/",
-        "/^simple-git/"
-      ],
-      "automerge": true
-    },
-    {
       "matchPackageNames": ["sqlite-vec", "tree-sitter", "tree-sitter-wasms"],
       "schedule": ["before 3am on Monday"],
       "reviewers": ["rishitank"],
@@ -30,6 +18,11 @@
       "description": "vitest and @vitest/* move together: @vitest/coverage-v8 peers the exact vitest version (#74 and #82 split them and both failed npm ci).",
       "matchPackageNames": ["vitest", "/^@vitest\\//"],
       "groupName": "vitest"
+    },
+    {
+      "description": "Nothing merges without review. Keep this rule last: it overrides the automerge rules inherited from the shared preset.",
+      "matchPackageNames": ["*"],
+      "automerge": false
     }
   ]
 }

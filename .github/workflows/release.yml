@@ -31,19 +31,17 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
-      - name: Trigger CI and enable auto-merge on release PR
+      - name: Trigger CI on the release PR
         # release-please-action@v4 outputs pr as a JSON object; extract the number.
         # GITHUB_TOKEN-created PRs do not trigger CI workflows (GitHub restriction),
-        # so we dispatch CI manually via workflow_dispatch on the PR branch. Once all
-        # required checks pass, auto-merge will squash the PR automatically.
+        # so we dispatch CI manually via workflow_dispatch on the PR branch. A person
+        # reviews and merges the release PR.
         if: steps.release.outputs.pr
         run: |
           PR_NUMBER=${{ fromJSON(steps.release.outputs.pr).number }}
           PR_BRANCH=$(gh pr view "$PR_NUMBER" --json headRefName --jq '.headRefName')
           # Dispatch CI on the release branch so required checks get satisfied
           gh workflow run ci.yml --ref "$PR_BRANCH"
-          # Enable auto-merge: GitHub will merge once all status checks pass
-          gh pr merge "$PR_NUMBER" --squash --auto
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
